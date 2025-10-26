@@ -1,0 +1,421 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap');
+
+:root {
+    --primary-color: #4CAF50; /* Green */
+    --secondary-color: #FFC107; /* Amber */
+    --background-color: #e0f7fa; /* Light Cyan */
+    --card-color: #ffffff;
+    --text-color: #333;
+    --danger-color: #F44336;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #80deea, #4dd0e1, #00acc1);
+    color: var(--text-color);
+    margin: 0;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    text-align: center;
+    overflow-x: hidden;
+}
+
+.game-container {
+    background-color: rgba(255, 255, 255, 0.95);
+    border-radius: 25px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    padding: 30px;
+    max-width: 900px;
+    width: 95%;
+    transform: scale(0.95);
+    transition: transform 0.3s ease-in-out;
+    position: relative; /* To keep the content above the exit container if screen is small */
+}
+
+/* --- Global Exit Button --- */
+.global-exit {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 500;
+}
+
+.exit-btn {
+    background-color: var(--danger-color);
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 1em;
+    margin: 5px;
+    transition: background-color 0.3s, transform 0.2s;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.exit-btn:hover {
+    background-color: #D32F2F;
+    transform: translateY(-2px);
+}
+
+h1 {
+    color: var(--primary-color);
+    margin-bottom: 20px;
+    font-size: 2.5em;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+/* --- Start Screen & Buttons --- */
+.input-group {
+    margin: 20px 0;
+}
+
+#player-name {
+    padding: 10px;
+    border: 2px solid var(--primary-color);
+    border-radius: 10px;
+    width: 80%;
+    max-width: 300px;
+    text-align: center;
+    font-size: 1.1em;
+    transition: all 0.3s;
+}
+
+.start-btn {
+    background-color: var(--primary-color);
+    color: white;
+    padding: 12px 30px;
+    border: none;
+    border-radius: 15px;
+    cursor: pointer;
+    font-size: 1.2em;
+    font-weight: bold;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    margin: 5px;
+}
+
+.start-btn:hover {
+    background-color: #43A047;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 10px rgba(0, 0, 0, 0.15);
+}
+
+.leaderboard-btn {
+    background-color: #673AB7; /* Deep Purple */
+    color: white;
+    padding: 12px 30px;
+    border: none;
+    border-radius: 15px;
+    cursor: pointer;
+    font-size: 1.2em;
+    font-weight: bold;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    margin: 5px;
+}
+
+.leaderboard-btn:hover {
+    background-color: #5E35B1;
+    transform: translateY(-2px);
+}
+
+/* --- Game Screen Components --- */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding: 10px;
+    border-bottom: 2px solid var(--primary-color);
+}
+
+.timer, .score, .question-count {
+    font-size: 1.2em;
+    font-weight: bold;
+    padding: 5px 10px;
+    border-radius: 8px;
+    min-width: 100px;
+    text-align: center;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.timer { background-color: var(--danger-color); color: white; }
+.score { background-color: var(--secondary-color); color: var(--text-color); }
+.question-count { background-color: var(--primary-color); color: white; }
+
+.question-box {
+    background-color: var(--card-color);
+    border: 2px solid var(--secondary-color);
+    border-radius: 15px;
+    padding: 20px;
+    margin-bottom: 20px;
+    min-height: 100px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    animation: slideIn 0.5s ease-out;
+}
+
+.question-text {
+    font-size: 1.5em;
+    font-weight: 700;
+    margin-bottom: 15px;
+    color: #1A237E; /* Deep Blue */
+}
+
+.options-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+}
+
+.option-btn {
+    background-color: #E1F5FE; /* Light Blue */
+    color: var(--text-color);
+    padding: 15px;
+    border: 2px solid #B3E5FC;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 1.1em;
+    text-align: center;
+    transition: all 0.2s ease;
+    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.1);
+    word-wrap: break-word;
+}
+
+.option-btn:hover {
+    background-color: #B3E5FC;
+    transform: translateY(-2px);
+}
+
+.option-btn:disabled {
+    cursor: default;
+    opacity: 0.7;
+}
+
+.correct {
+    background-color: #81C784 !important; /* Light Green */
+    border-color: var(--primary-color) !important;
+    animation: pulseCorrect 0.5s 2;
+}
+
+.incorrect {
+    background-color: #E57373 !important; /* Light Red */
+    border-color: var(--danger-color) !important;
+    animation: shake 0.5s;
+}
+
+
+/* --- Certificate Screen --- */
+#certificate-screen {
+    padding: 40px;
+    background-color: var(--card-color);
+    border-radius: 20px;
+    border: 10px solid var(--secondary-color);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+    max-width: 700px;
+    width: 100%;
+    margin: 20px auto;
+    animation: zoomIn 1s ease-out;
+}
+
+.certificate-header {
+    color: #FF9800; /* Orange */
+    font-size: 1.8em;
+    margin-bottom: 10px;
+}
+
+.certificate-title {
+    color: var(--primary-color);
+    font-size: 3em;
+    margin: 0;
+    border-bottom: 3px double var(--primary-color);
+    padding-bottom: 10px;
+}
+
+.certificate-body {
+    margin: 30px 0;
+    line-height: 1.6;
+}
+
+.certificate-text {
+    font-size: 1.2em;
+    color: #555;
+}
+
+.player-info {
+    font-size: 1.5em;
+    font-weight: bold;
+    color: #1A237E;
+}
+
+.score-info {
+    font-size: 2em;
+    color: var(--danger-color);
+    margin: 15px 0;
+}
+
+.encouragement {
+    font-style: italic;
+    margin-top: 20px;
+    color: #00897B; /* Teal */
+}
+
+.print-btn {
+    margin-top: 25px;
+    background-color: #673AB7; /* Deep Purple */
+    color: white;
+    padding: 10px 25px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 1.1em;
+    transition: background-color 0.3s;
+}
+
+.print-btn:hover {
+    background-color: #5E35B1;
+}
+
+/* --- Leaderboard Styles --- */
+#leaderboard-screen {
+    padding: 30px;
+    background-color: var(--card-color);
+    border-radius: 20px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+#leaderboard-screen h2 {
+    color: #FF9800;
+    margin-bottom: 20px;
+    font-size: 2em;
+}
+
+.leaderboard-table-container {
+    max-height: 400px;
+    overflow-y: auto;
+    margin-bottom: 15px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+}
+
+#leaderboard-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 1em;
+}
+
+#leaderboard-table th, #leaderboard-table td {
+    padding: 12px 15px;
+    text-align: left;
+    border-bottom: 1px solid #eee;
+}
+
+#leaderboard-table thead {
+    background-color: var(--primary-color);
+    color: white;
+    position: sticky;
+    top: 0;
+}
+
+#leaderboard-table tbody tr:nth-child(even) {
+    background-color: #f9f9f9;
+}
+
+/* Highlight top 3 */
+#leaderboard-table tbody tr:first-child { background-color: #FFD700; font-weight: bold; color: #333; }
+#leaderboard-table tbody tr:nth-child(2) { background-color: #C0C0C0; font-weight: bold; }
+#leaderboard-table tbody tr:nth-child(3) { background-color: #CD7F32; font-weight: bold; }
+
+
+/* --- Modal Styles (for Exit Confirmation) --- */
+.modal {
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0,0,0,0.4);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content {
+    background-color: #fefefe;
+    margin: auto;
+    padding: 30px;
+    border: 1px solid #888;
+    width: 80%;
+    max-width: 400px;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    animation: zoomIn 0.3s ease-out;
+}
+
+.modal-content p {
+    font-size: 1.2em;
+    margin-bottom: 20px;
+    color: var(--text-color);
+}
+
+
+/* --- Animations (Keep existing) --- */
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes slideIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulseCorrect {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    20%, 60% { transform: translateX(-5px); }
+    40%, 80% { transform: translateX(5px); }
+}
+
+@keyframes zoomIn {
+    from { transform: scale(0.5); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+/* Print Styles (Keep existing) */
+@media print {
+    body * {
+        visibility: hidden;
+    }
+    #certificate-screen, #certificate-screen * {
+        visibility: visible;
+        box-shadow: none !important;
+        border: none !important;
+    }
+    #certificate-screen {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        margin: 0;
+        padding: 50px;
+        box-sizing: border-box;
+        border: 5px solid #000 !important;
+    }
+    .print-btn, .start-btn, .leaderboard-btn, .global-exit {
+        display: none;
+    }
+}
